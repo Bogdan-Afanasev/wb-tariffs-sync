@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "module": "NodeNext",
+    "target": "ES2019",
+    "esModuleInterop": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "resolveJsonModule": true,
+    "baseUrl": "./src",
+    "paths": {
+      "#postgres/*": ["postgres/*"],
+      "#config/*": ["config/*"],
+      "#utils/*": ["utils/*"],
+      "#services/*": ["services/*"]
+    },
+    "moduleResolution": "NodeNext"
+  },
+  "include": ["src/**/*"]
+}

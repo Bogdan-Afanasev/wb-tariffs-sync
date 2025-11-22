@@ -1,0 +1,45 @@
+networks:
+  postgres-net:
+    driver: bridge
+
+volumes:
+  postgres-vol:
+    driver: local
+
+services:
+  postgres:
+    image: postgres:16.1-alpine
+    container_name: postgres
+    env_file:
+      - .env
+    volumes:
+      - postgres-vol:/var/lib/postgresql/data
+    networks:
+      - postgres-net
+    ports:
+      - "${POSTGRES_PORT}:${POSTGRES_PORT}"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WB_API_TOKEN: ${WB_API_TOKEN}
+    container_name: app
+    env_file:
+      - .env
+    ports:
+      - "${APP_PORT}:${APP_PORT}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - postgres-net
+    restart: unless-stopped

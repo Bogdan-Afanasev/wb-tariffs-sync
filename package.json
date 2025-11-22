@@ -1,0 +1,34 @@
+{
+  "name": "wb-tariffs-sync",
+  "version": "1.0.0",
+  "type": "module",
+  "imports": {
+    "#postgres/*": "./dist/postgres/*",
+    "#config/*": "./dist/config/*",
+    "#utils/*": "./dist/utils/*",
+    "#services/*": "./dist/services/*"
+  },
+  "scripts": {
+    "dev": "nodemon --watch src --ext ts --exec tsx src/app.ts",
+    "build": "tsc --build",
+    "start": "node -r tsconfig-paths/register dist/app.js",
+    "knex:dev": "tsx src/utils/knex.ts"
+  },
+  "dependencies": {
+    "axios": "^1.4.0",
+    "cron": "^2.3.1",
+    "dotenv": "^16.6.1",
+    "googleapis": "^144.0.0",
+    "knex": "^3.0.1",
+    "pg": "^8.11.3",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/dotenv": "^6.1.1",
+    "@types/node": "^20.5.1",
+    "nodemon": "^3.0.2",
+    "tsconfig-paths": "^4.2.0",
+    "tsx": "^3.12.7",
+    "typescript": "^5.7.3"
+  }
+}
